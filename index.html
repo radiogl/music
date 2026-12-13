@@ -195,6 +195,7 @@ const IC={play:sv('M8 5v14l11-7z'),pause:sv('M6 5h4v14H6zm8 0h4v14h-4z'),
  shf:sv('M17 3l4 4-4 4V8h-2.600l-3 4 3 4H17v-3l4 4-4 4v-3h-3.500L10 14.300 7 18H3v-2h3l3-4-3-4H3V6h4l3 3.700L13.500 6H17z'),
  prv:sv('M6 6h2v12H6zm3.500 6L18 18V6z'),nxt:sv('M16 6h2v12h-2zM6 18l8.500-6L6 6z'),
  lyr:sv('M4 4h16v12H8l-4 4zm3 4v2h10V8zm0 3.500V13h7v-1.500z'),
+ dl:sv('M11 3h2v9.200l3.300-3.300 1.400 1.400L12 16 6.300 10.300l1.400-1.400L11 12.200zM5 18h14v2H5z'),
  vol:sv('M3 9v6h4l5 5V4L7 9zm13.500 3A4.500 4.500 0 0 0 14 8v8a4.500 4.500 0 0 0 2.500-4z')};
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -222,14 +223,14 @@ shell();
 
 /* ---------- shell ---------- */
 function shell(){
- $('#nav').innerHTML=`<div class="logo">RGL <b>MUSIC</b></div>`+NAVS.map(n=>`<button class="nv ${n[3]||''}" data-v="${n[0]}">${IC[n[1]]}<span>${n[2]}</span></button>`).join('')+`<a class="nv" href="https://radiogl.entlify.app" target="_blank" rel="noopener">${IC.radio}<span>Ràdio GL</span></a>`;
+ $('#nav').innerHTML=`<div class="logo">RGL <b>MUSIC</b></div>`+NAVS.map(n=>`<button class="nv ${n[3]||''}" data-v="${n[0]}">${IC[n[1]]}<span>${n[2]}</span></button>`).join('')+`<a class="nv" href="https://radiogl.netlify.app" target="_blank" rel="noopener">${IC.radio}<span>Ràdio GL</span></a>`;
  $('#pl').innerHTML=`<div class="now" id="nowb"><div class="cv" id="pcv">♪</div><div class="info"><div class="t" id="pt">Cap cançó</div><div class="a" id="pa">Cerca i prem una cançó</div></div><button class="ib favb" aria-label="Preferida"></button></div>
  <div class="ctl"><div class="btns"><button class="ib shfb" aria-label="Aleatori">${IC.shf}</button><button class="ib" id="prv" aria-label="Anterior">${IC.prv}</button><button class="pp ppb" aria-label="Reprodueix">${IC.play}</button><button class="ib" id="nxt" aria-label="Següent">${IC.nxt}</button><button class="ib" id="lyb" aria-label="Lletra">${IC.lyr}</button></div>
  <div class="sk"><span class="tc">0:00</span><input type="range" class="skr" min="0" max="1000" value="0" aria-label="Posició"><span class="td">0:00</span></div></div>
  <div class="rt">${IC.vol}<input type="range" id="vol" min="0" max="100" value="${S.vol}" aria-label="Volum" style="--p:${S.vol}%"></div><div class="mp"><i id="mpi"></i></div>`;
  $('#ov').innerHTML=`<button class="ib x" id="ovx" aria-label="Tanca">✕</button><div><div class="cv big" id="ocv">♪</div><div class="ovt"><div><h3 id="ot"></h3><div class="a" id="oa"></div></div><button class="ib favb" aria-label="Preferida"></button></div>
  <div class="sk" style="max-width:none"><span class="tc">0:00</span><input type="range" class="skr" min="0" max="1000" value="0" aria-label="Posició"><span class="td">0:00</span></div>
- <div class="btns"><button class="ib shfb" aria-label="Aleatori">${IC.shf}</button><button class="ib" id="prv2" aria-label="Anterior">${IC.prv}</button><button class="pp ppb" aria-label="Reprodueix">${IC.play}</button><button class="ib" id="nxt2" aria-label="Següent">${IC.nxt}</button></div></div><div id="ly"></div>`;
+ <div class="btns"><button class="ib shfb" aria-label="Aleatori">${IC.shf}</button><button class="ib" id="prv2" aria-label="Anterior">${IC.prv}</button><button class="pp ppb" aria-label="Reprodueix">${IC.play}</button><button class="ib" id="nxt2" aria-label="Següent">${IC.nxt}</button><button class="ib" id="dlb" aria-label="Descarrega">${IC.dl}</button></div></div><div id="ly"></div>`;
 }
 function setCover(el,t,url){el.style.cssText=gstyle(t.name);el.innerHTML=url?`<img src="${esc(url)}" alt="" onerror="this.remove()">`:ini(t.name)}
 async function picOf(t){const k=key(t);if(S.pics[k])return S.pics[k];if(!t.pic_id)return null;
@@ -237,7 +238,7 @@ async function picOf(t){const k=key(t);if(S.pics[k])return S.pics[k];if(!t.pic_i
 
 /* ---------- views ---------- */
 const row=(t,i,extra='')=>`<div class="row${cur&&key(cur)===key(t)?' cur':''}" data-i="${i}" tabindex="0"><div class="tt"><div class="n"><span>${i+1}</span>${IC.play}</div>${tcv(t)}<div class="info"><div class="t">${esc(t.name)}</div><div class="a">${esc(t.artist)}</div></div></div>
- <div class="al">${esc(t.album)}</div><div class="ac"><button class="ib${isFav(t)?' on':''}" data-a="fav" data-i="${i}" aria-label="Preferida">${isFav(t)?IC.heart:IC.heart0}</button>${extra}<button class="ib" data-a="add" data-i="${i}" aria-label="Afegeix a una llista">${IC.add}</button></div></div>`;
+ <div class="al">${esc(t.album)}</div><div class="ac"><button class="ib${isFav(t)?' on':''}" data-a="fav" data-i="${i}" aria-label="Preferida">${isFav(t)?IC.heart:IC.heart0}</button> ${extra}<button class="ib" data-a="dl" data-i="${i}" aria-label="Descarrega">${IC.dl}</button><button class="ib" data-a="add" data-i="${i}" aria-label="Afegeix a una llista">${IC.add}</button></div></div>`;
 const rows=(l,x)=>l.map((t,i)=>row(t,i,x?x(i):'')).join('');
 const trackCard=(t,src,i)=>`<div class="cd" data-ts="${src}" data-i="${i}" tabindex="0"><div class="cvw">${tcv(t)}<span class="pbtn">${IC.play}</span></div><span class="t">${esc(t.name)}</span><span class="a">${esc(t.artist)}</span></div>`;
 const colCard=(id,cvh,name,sub)=>`<div class="cd" data-v="${id}" tabindex="0"><div class="cvw">${cvh}<button class="pbtn" data-pl="${id}" aria-label="Reprodueix">${IC.play}</button></div><span class="t">${esc(name)}</span><span class="a">${esc(sub)}</span></div>`;
@@ -330,6 +331,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#ov').classList.
  if(e.code==='Space'&&!/INPUT|SELECT|BUTTON|TEXTAREA/.test(a.tagName)&&!a.classList.contains('row')&&!a.classList.contains('cd')&&!a.classList.contains('qt')){e.preventDefault();toggle()}
  if(e.key==='Enter'&&/row|cd|qt/.test(a.className))a.click()});
 
+/* ---------- descàrrega ---------- */
+async function download(t){if(!t)return;toast('Preparant la descàrrega…');let url;
+ try{const u=await api({types:'url',source:t.source,id:t.id,br:320});url=u.url;if(!url)throw 0}catch(e){return toast('Aquesta cançó no es pot descarregar.')}
+ const ext=(url.split('?')[0].match(/\.(mp3|flac|m4a|aac|ogg|wav)$/i)||[,'mp3'])[1].toLowerCase();
+ const name=`${t.artist} - ${t.name}`.replace(/[\\/:*?"<>|]+/g,' ').trim()+'.'+ext;
+ try{const r=await fetch(url);if(!r.ok)throw 0;const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Descàrrega iniciada')}
+ catch(e){window.open(url,'_blank','noopener');toast('Obrint l’arxiu: mantén premut o usa «Desa com…»')}}
+
 /* ---------- favourites & lists ---------- */
 function togFav(t){const k=key(t),i=S.favs.findIndex(f=>key(f)===k);
  if(i>=0){S.favs.splice(i,1);toast('Treta de preferides')}else{S.favs.unshift(t);toast('Afegida a preferides');picOf(t)}
@@ -354,6 +363,7 @@ document.addEventListener('click',e=>{
  if(T('.ppb'))return toggle();
  if(T('#nxt,#nxt2'))return next();if(T('#prv,#prv2'))return prev();
  if(T('.favb')){if(cur)togFav(cur);return}
+ if(T('#dlb'))return download(cur);
  if(T('.shfb')){shuffle=!shuffle;$$('.shfb').forEach(b=>b.classList.toggle('on',shuffle));return toast(shuffle?'Aleatori activat':'Aleatori desactivat')}
  const g=T('[data-g]');if(g){$('#q').value=g.dataset.g;return search(g.dataset.g)}
  const pl=T('[data-pl]');if(pl)return playList(listOf(pl.dataset.pl));
@@ -362,7 +372,7 @@ document.addEventListener('click',e=>{
  if(b){const a=b.dataset.a,i=+b.dataset.i,t=ctx[i];
   if(a==='newlist')return nameDialog('Nova llista','',n=>S.lists.push({id:uid(),name:n,tracks:[]}));
   if(!T('#main'))return;
-  if(a==='fav')return togFav(t);if(a==='add')return addDialog(t);
+  if(a==='dl')return download(t);if(a==='fav')return togFav(t);if(a==='add')return addDialog(t);
   if(a==='playall')return playList(ctx);
   if(a==='clrrec'){S.rec=[];save();return render()}
   const l=S.lists.find(x=>'list:'+x.id===view);
