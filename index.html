@@ -32,7 +32,7 @@ svg{width:1em;height:1em;fill:currentColor;vertical-align:-.12em;flex:none}
 .nv{display:flex;align-items:center;gap:16px;padding:10px 12px;border-radius:8px;color:var(--mu);font-weight:700;text-decoration:none}
 .nv:hover{color:#fff}.nv.on{color:#fff}.nv svg{font-size:24px}
 .mob{display:none}
-.nv svg{flex:none}.sh{display:none}
+.nv svg{flex:none}.nvs{display:none}
 #lib{flex:1;min-height:0;overflow-y:auto;padding:8px}
 .lh{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 12px;color:var(--mu);font-weight:700;position:sticky;top:-8px;background:var(--p1);z-index:1}
 .li{display:flex;gap:12px;align-items:center;padding:8px;border-radius:8px;width:100%}
@@ -145,7 +145,7 @@ body{grid-template-columns:1fr;grid-template-rows:1fr auto auto;grid-template-ar
 #nav{grid-area:nav;flex-direction:row;justify-content:space-around;border-radius:0;background:#000;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
 .logo{display:none}.mob{display:flex}
 .nv{flex-direction:column;gap:2px;font-size:11px;padding:4px 2px}
-.lg{display:none}.sh{display:inline}
+.nvl{display:none}.nvs{display:inline}
 #main{border-radius:0;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 24px}
 h1{font-size:26px}
 .qg{grid-template-columns:1fr 1fr;gap:8px}.qt{padding-right:6px;font-size:13px}.qt .cv{width:48px;height:48px}.qt .pbtn{display:none}
@@ -225,7 +225,7 @@ shell();
 
 /* ---------- shell ---------- */
 function shell(){
- $('#nav').innerHTML=`<div class="logo">RGL <b>MUSIC</b></div>`+NAVS.map(n=>`<button class="nv ${n[3]||''}" data-v="${n[0]}">${IC[n[1]]}<span>${n[2]}</span></button>`).join('')+`<a class="nv" href="https://drive.google.com/drive/folders/1S0Ue3TiCesmPsKsGVz8ndrKmnhU1ypW8?usp=sharing" target="_blank" rel="noopener" aria-label="Música demanada pels oients"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z"/></svg><span class="lg">Música demanada pels oients</span><span class="sh">Demanades</span></a><a class="nv" href="https://drive.google.com/drive/folders/1exzIkoWVdzW1WQvgqikh9e-m6ea1O_hq?usp=sharing" target="_blank" rel="noopener" aria-label="Produccions RGL"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg><span class="lg">Produccions RGL</span><span class="sh">Produccions</span></a><a class="nv" href="https://radiogl.netlify.app" target="_blank" rel="noopener">${IC.radio}<span>Ràdio GL</span></a>`;
+ $('#nav').innerHTML=`<div class="logo">RGL <b>MUSIC</b></div>`+NAVS.map(n=>`<button class="nv ${n[3]||''}" data-v="${n[0]}">${IC[n[1]]}<span>${n[2]}</span></button>`).join('')+`<a class="nv" href="https://drive.google.com/drive/folders/1S0Ue3TiCesmPsKsGVz8ndrKmnhU1ypW8?usp=sharing" target="_blank" rel="noopener" aria-label="Música demanada pels oients"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z"/></svg><span class="nvl">Música demanada pels oients</span><span class="nvs">Demanades</span></a><a class="nv" href="https://drive.google.com/drive/folders/1exzIkoWVdzW1WQvgqikh9e-m6ea1O_hq?usp=sharing" target="_blank" rel="noopener" aria-label="Produccions RGL"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg><span class="nvl">Produccions RGL</span><span class="nvs">Produccions</span></a><a class="nv" href="https://radiogl.netlify.app" target="_blank" rel="noopener">${IC.radio}<span>Ràdio GL</span></a>`;
  $('#pl').innerHTML=`<div class="now" id="nowb"><div class="cv" id="pcv">♪</div><div class="info"><div class="t" id="pt">Cap cançó</div><div class="a" id="pa">Cerca i prem una cançó</div></div><button class="ib favb" aria-label="Preferida"></button></div>
  <div class="ctl"><div class="btns"><button class="ib shfb" aria-label="Aleatori">${IC.shf}</button><button class="ib" id="prv" aria-label="Anterior">${IC.prv}</button><button class="pp ppb" aria-label="Reprodueix">${IC.play}</button><button class="ib" id="nxt" aria-label="Següent">${IC.nxt}</button><button class="ib" id="lyb" aria-label="Lletra">${IC.lyr}</button></div>
  <div class="sk"><span class="tc">0:00</span><input type="range" class="skr" min="0" max="1000" value="0" aria-label="Posició"><span class="td">0:00</span></div></div>
